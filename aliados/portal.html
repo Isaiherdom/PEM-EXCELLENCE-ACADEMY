@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex,nofollow"><link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="aliados.css?v=1"><title>Mi portal · PEM Academia</title></head><body>
+<div id="app"><div class="state">Cargando…</div></div>
+<script src="../assets/supabase-js.umd.js?v=2120"></script><script src="../assets/supabase-config.js"></script><script src="aliados.js?v=1"></script>
+<script>
+(function(){
+  if(!ALI.need()) return;
+  var E=ALI.esc, app=document.getElementById('app');
+  function pill(c){ if(c.estado==='aprobado') return '<span class="pill ok">Aprobado</span>'; if(c.estado==='vencido') return '<span class="pill bad">Vencido · renovar</span>'; return '<span class="pill warn">Pendiente</span>'; }
+  function action(c){
+    if(c.estado==='aprobado') return '<a class="link" href="constancia.html?c='+E(c.slug)+'">Ver constancia →</a>';
+    return '<a class="btn sm" href="curso.html?c='+E(c.slug)+'">'+(c.estado==='vencido'?'Renovar':'Comenzar')+'</a>';
+  }
+  function foot(c){
+    if(c.estado==='aprobado') return c.minutos+' min · vigente hasta '+ALI.fecha(c.vence);
+    return c.minutos+' min · examen de '+c.n_preguntas+' preguntas';
+  }
+  ALI.rpc('ext_portal',{p_token:ALI.token()}).then(function(d){
+    var first=(d.persona.nombre||'').split(' ')[0];
+    var pct=d.total?Math.round(100*d.aprobados/d.total):0;
+    var faltan=d.total-d.aprobados;
+    app.innerHTML=ALI.top('<span>Hola, '+E(first)+' · '+E(d.empresa.nombre)+'</span><button class="btn line sm" id="out">Salir</button>')+
+    '<section class="hero"><div class="in"><div style="flex:1 1 420px"><div class="kick">'+E({cliente:'Cliente',proveedor:'Proveedor',contratista:'Contratista'}[d.empresa.tipo]||'Aliado')+' de PEM</div>'+
+    '<h1>Trabajemos con las mismas reglas</h1><p>Completa los cursos requeridos para operar con PEM. Al aprobar recibes una constancia con folio verificable.</p></div>'+
+    '<div class="prog"><div style="font-size:13px;color:#FBEAF3">Tu avance</div><div class="big">'+d.aprobados+' de '+d.total+' cursos</div><div class="bar"><i style="width:'+pct+'%"></i></div>'+
+    '<div style="font-size:12px;color:#FBEAF3;margin-top:10px">'+(d.habilitado?'Quedaste habilitado ✓':(d.total?'Faltan '+faltan+' para quedar habilitado':'Aún no hay cursos asignados'))+'</div></div></div></section>'+
+    '<main class="wrap">'+(d.habilitado?'<div class="ok-banner">Completaste todos los cursos requeridos. Conserva tus constancias y renueva antes de que venzan.</div>':'')+
+    '<h2 style="font-size:22px;margin-bottom:18px">Cursos requeridos para tu empresa</h2>'+
+    (d.cursos.length?'<div class="grid">'+d.cursos.map(function(c){
+      return '<article class="card course" style="--c:'+E(c.color)+'"><div class="row"><span class="ar">'+E(c.area)+'</span>'+pill(c)+'</div><h3>'+E(c.titulo)+'</h3><p>'+E(c.descripcion||'')+'</p><div class="foot"><span>'+E(foot(c))+'</span>'+action(c)+'</div></article>';
+    }).join('')+'</div>':'<div class="card state">Tu empresa todavía no tiene cursos asignados. Contacta a tu persona de contacto en PEM.</div>')+
+    '<p class="note">Cada curso se aprueba con '+80+'% o más. Puedes repetir el examen las veces que necesites.</p></main>';
+    document.getElementById('out').onclick=function(){ALI.clear();location.href='index.html';};
+  }).catch(function(e){
+    if(e.code==='sesion'){ALI.clear();location.replace('index.html');return;}
+    app.innerHTML='<div class="state err">No se pudo cargar tu portal. Revisa tu conexión e intenta de nuevo.</div>';
+  });
+})();
+</script></body></html>

@@ -209,6 +209,7 @@
     if(base === 'admin-requisitos.html') return 'Administrar requisitos por puesto';
     if(base === 'admin-rutas.html') return 'Administrar rutas';
     if(base === 'admin-videos.html') return 'Administrar videos';
+    if(base === 'admin-externos.html') return 'Academia externa';
     if(base === 'escuela-operaciones.html') return 'Escuela de Operaciones';
     if(base === 'proximamente.html') return 'Próximamente';
     if((m = base.match(/^certificado-modulo(\d+)\.html$/))) return 'Certificado · Módulo ' + m[1] + ' · Escuela de ' + schoolLabel;
@@ -246,7 +247,8 @@
     {label:'Administrar puestos', href:prefix+'admin-puestos.html', match:/admin-puestos/, icon:'users'},
     {label:'Administrar requisitos', href:prefix+'admin-requisitos.html', match:/admin-requisitos/, icon:'users'},
     {label:'Administrar rutas', href:prefix+'admin-rutas.html', match:/admin-rutas/, icon:'users'},
-    {label:'Administrar videos', href:prefix+'admin-videos.html', match:/admin-videos/, icon:'users'}
+    {label:'Administrar videos', href:prefix+'admin-videos.html', match:/admin-videos/, icon:'users'},
+    {label:'Academia externa', href:prefix+'admin-externos.html', match:/admin-externos/, icon:'users'}
   ];
 
   var ICONS = {

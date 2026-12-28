@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex,nofollow"><link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="aliados.css?v=1"><title>Constancia · PEM Academia</title></head><body>
+<div id="top"></div>
+<main class="cert-wrap" id="app"><div class="state">Cargando constancia…</div></main>
+<script src="../assets/supabase-js.umd.js?v=2120"></script><script src="../assets/supabase-config.js"></script><script src="aliados.js?v=1"></script>
+<script>
+(function(){
+  if(!ALI.need()) return;
+  var E=ALI.esc, app=document.getElementById('app');
+  document.getElementById('top').innerHTML=ALI.top('<a class="link" href="portal.html">← Volver a mis cursos</a>');
+  ALI.rpc('ext_constancia',{p_token:ALI.token(),p_slug:ALI.qs('c')}).then(function(d){
+    var url=location.origin+location.pathname.replace(/constancia\.html$/,'verificar.html')+'?f='+encodeURIComponent(d.folio);
+    document.title='Constancia '+d.folio;
+    app.innerHTML='<div class="cert"><div><div class="co">Production Enhancement México · PEM Academia</div><h1>Constancia de capacitación</h1><p>Se otorga a</p><div class="nm">'+E(d.nombre)+'</div><p>de la empresa <b>'+E(d.empresa)+'</b></p></div>'+
+      '<div><p>por aprobar el curso</p><p style="font-family:\'Space Grotesk\',sans-serif;font-size:clamp(16px,2.6vw,26px);font-weight:700;color:var(--plum-d)">'+E(d.curso)+'</p><p>Duración: '+d.minutos+' min · Calificación: '+d.calificacion+'%</p></div>'+
+      '<div class="meta"><div>Folio<b>'+E(d.folio)+'</b></div><div>Fecha de emisión<b>'+E(ALI.fecha(d.fecha))+'</b></div><div>Vigente hasta<b>'+E(ALI.fecha(d.vence))+'</b></div><div style="max-width:34%">Verifica en<b style="word-break:break-all;font-size:inherit">'+E(url)+'</b></div></div></div>'+
+      '<div class="actions"><button class="btn" onclick="window.print()">Imprimir o guardar PDF</button><a class="btn line" href="portal.html">Volver</a></div>';
+  }).catch(function(e){
+    if(e.code==='sesion'){ALI.clear();location.replace('index.html');return;}
+    app.innerHTML='<div class="state err">Aún no tienes constancia de este curso. <a class="link" href="portal.html">Volver</a></div>';
+  });
+})();
+</script></body></html>

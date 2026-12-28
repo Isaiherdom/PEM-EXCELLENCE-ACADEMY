@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex,nofollow"><link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="aliados.css?v=1"><title>Verificar constancia · PEM</title></head><body>
+<header class="top"><div class="brand"><div class="k">Production Enhancement México</div><div class="n">PEM Academia · Verificar constancia</div></div><a class="link" href="index.html" style="font-size:13px">Ir al portal</a></header>
+<main class="curso-wrap">
+<h1 style="font-size:26px;margin-bottom:6px">Verifica una constancia</h1>
+<p style="color:var(--muted);margin:0 0 18px;font-size:14px">Escribe el folio que aparece en la constancia (por ejemplo PEM-EXT-2612-AB12CD).</p>
+<form id="f" class="card" style="display:flex;gap:10px;flex-wrap:wrap"><label for="fo" style="position:absolute;left:-9999px">Folio</label><input id="fo" style="flex:1;min-width:200px;padding:12px;border:1px solid #D4D0C6;border-radius:9px;font-family:'JetBrains Mono',monospace;text-transform:uppercase" autocomplete="off"><button class="btn">Verificar</button></form>
+<div id="r" style="margin-top:18px" aria-live="polite"></div></main>
+<script src="../assets/supabase-js.umd.js?v=2120"></script><script src="../assets/supabase-config.js"></script><script src="aliados.js?v=1"></script>
+<script>
+(function(){
+  var E=ALI.esc,r=document.getElementById('r'),fo=document.getElementById('fo');
+  async function go(){
+    var f=fo.value.trim(); if(!f) return; r.innerHTML='<div class="state">Buscando…</div>';
+    try{
+      var d=await ALI.rpc('ext_verificar',{p_folio:f});
+      r.innerHTML=d.valida?'<div class="res '+(d.vigente?'ok':'bad')+'"><div style="font-weight:700;font-size:18px">'+(d.vigente?'Constancia válida y vigente':'Constancia auténtica, pero vencida')+'</div><p style="margin:10px 0 0;color:var(--ink)"><b>'+E(d.nombre)+'</b> · '+E(d.empresa)+'<br>'+E(d.curso)+'<br>Emitida: '+E(ALI.fecha(d.fecha))+' · Vigente hasta: '+E(ALI.fecha(d.vence))+'</p></div>':'<div class="res bad"><b>No encontramos ese folio.</b> Revisa que esté escrito igual que en la constancia.</div>';
+    }catch(e){ r.innerHTML='<div class="state err">No se pudo consultar. Intenta de nuevo.</div>'; }
+  }
+  document.getElementById('f').onsubmit=function(ev){ev.preventDefault();go();};
+  if(ALI.qs('f')){fo.value=ALI.qs('f');go();}
+})();
+</script></body></html>

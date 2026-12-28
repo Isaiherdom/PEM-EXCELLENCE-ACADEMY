@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex,nofollow"><link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="aliados.css?v=1"><title>Portal de aliados · PEM</title></head><body>
+<header class="top"><div class="brand"><div class="k">Production Enhancement México</div><div class="n">PEM Academia · Portal de aliados</div></div><a class="link" href="verificar.html" style="font-size:13px">Verificar una constancia</a></header>
+<section class="hero"><div class="in" style="display:block;max-width:760px">
+<div class="kick">Para clientes, proveedores y contratistas</div>
+<h1>Trabajemos con las mismas reglas</h1>
+<p>Completa los cursos que PEM requiere para trabajar con tu empresa. Al aprobar recibes una constancia con folio verificable.</p></div></section>
+<main class="entry"><div class="card">
+<h2 style="font-size:20px;margin-bottom:6px">Ingresa a tu portal</h2>
+<p style="margin:0 0 18px;font-size:13.5px;color:var(--muted)">Usa el código que te compartió tu contacto en PEM. No necesitas cuenta ni contraseña.</p>
+<form id="f" novalidate>
+<div class="field"><label for="c">Código de tu empresa</label><input id="c" class="code" maxlength="12" autocomplete="off" placeholder="EJ. K7M2QX9P" required></div>
+<div class="field"><label for="n">Tu nombre completo</label><input id="n" autocomplete="name" required></div>
+<div class="field"><label for="e">Tu correo</label><input id="e" type="email" autocomplete="email" required></div>
+<div class="field"><label for="p">Tu puesto (opcional)</label><input id="p" autocomplete="organization-title"></div>
+<button class="btn" id="b" style="width:100%" type="submit">Entrar</button>
+<p class="err" id="m" role="alert" hidden></p>
+</form>
+<p style="font-size:12px;color:var(--muted);margin:16px 0 0">Si ya entraste antes, escribe los mismos datos y recuperas tu avance desde cualquier dispositivo.</p>
+</div></main>
+<script src="../assets/supabase-js.umd.js?v=2120"></script><script src="../assets/supabase-config.js"></script><script src="aliados.js?v=1"></script>
+<script>
+(function(){
+  var c=document.getElementById('c'),m=document.getElementById('m'),b=document.getElementById('b');
+  c.value=(ALI.qs('c')||'').toUpperCase();
+  if(ALI.token()){ ALI.rpc('ext_portal',{p_token:ALI.token()}).then(function(){location.replace('portal.html');}).catch(function(){ALI.clear();}); }
+  var MSG={codigo:'El código no es válido o la empresa ya no está activa. Confírmalo con tu contacto en PEM.',datos:'Revisa tu nombre y tu correo.'};
+  document.getElementById('f').addEventListener('submit',async function(ev){
+    ev.preventDefault(); m.hidden=true; b.disabled=true; b.textContent='Entrando…';
+    try{
+      var r=await ALI.rpc('ext_registrar',{p_codigo:c.value.trim(),p_nombre:document.getElementById('n').value,p_correo:document.getElementById('e').value,p_puesto:document.getElementById('p').value});
+      ALI.setToken(r.token); location.href='portal.html';
+    }catch(e){ m.textContent=MSG[e.code]||'No se pudo entrar. Intenta de nuevo en unos minutos.'; m.hidden=false; b.disabled=false; b.textContent='Entrar'; }
+  });
+})();
+</script></body></html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<script>(function(){var t=localStorage.getItem("pemTheme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academia externa · PEM Excellence Academy</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/shell.css?v=4">
+<style>
+  :root{
+    --bg:#F5F6F3; --panel:#FFFFFF; --ink:#15201D; --muted:#68736F; --line:#E3E7E3;
+    --green:#087F5B; --green2:#19A974; --mint:#DFF3EA; --ops:#A23B72; --opsSoft:#F7E9F1;
+    --gold:#C7923E; --goldSoft:#F8EDD9;
+    --red:#C76A58; --redSoft:#F7E5E0;
+    --shadow:0 8px 24px rgba(24,39,33,.07);
+  }
+  html[data-theme="dark"]{
+    --bg:#040807; --panel:#0D1311; --ink:#FFFFFF; --muted:#8A9690; --line:#1D2622;
+    --green:#22E88A; --green2:#5CFFB0; --mint:rgba(34,232,138,.14); --ops:#E879B0; --opsSoft:rgba(232,121,176,.14);
+    --cyan:#3FE0E8;
+    --gold:#FFB84D; --goldSoft:rgba(255,184,77,.14);
+    --red:#FF6B6B; --redSoft:rgba(255,107,107,.14);
+    --shadow:0 8px 32px rgba(0,0,0,.5);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;}
+
+  body[data-pem-no-shell-header]{padding-top:var(--home-nav-h,64px) !important;}
+  body[data-pem-no-shell-header] .pem-sidebar{top:var(--home-nav-h,64px) !important;height:calc(100vh - var(--home-nav-h,64px)) !important;}
+  body[data-pem-no-shell-header] .pem-sidebar-brand{display:none;}
+  .exec-nav{position:fixed;top:0;left:0;right:0;z-index:9500;display:flex;align-items:center;gap:14px;padding:14px 24px;background:var(--panel);border-bottom:1px solid var(--line);margin-left:calc(-1 * var(--pem-sb-w,0px));width:calc(100% + var(--pem-sb-w,0px));}
+  .exec-nav .burger{display:none;align-items:center;justify-content:center;background:none;border:1px solid var(--line);border-radius:7px;width:32px;height:32px;color:var(--ink);cursor:pointer;}
+  .exec-nav .wordmark{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:14px;color:var(--ink);}
+  .exec-nav .wordmark span{color:var(--green);}
+  .theme-toggle{margin-left:auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font-size:14px;display:inline-flex;align-items:center;justify-content:center;transition:.15s;flex-shrink:0;}
+  .theme-toggle:hover{border-color:var(--green);}
+  @media(max-width:900px){
+    .exec-nav{margin-left:0;width:100%;}
+    .exec-nav .burger{display:inline-flex;}
+  }
+
+  .wrap{max-width:900px;margin:0 auto;padding:26px 28px 60px;position:relative;z-index:1;}
+  .kicker{font-size:10.5px;letter-spacing:2px;color:var(--ops);font-weight:800;text-transform:uppercase;display:flex;align-items:center;gap:7px;}
+  .kicker::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--ops);}
+  h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(24px,3.4vw,32px);margin:6px 0 5px;letter-spacing:-.5px;}
+  .subtitle{font-size:13.5px;color:var(--muted);max-width:680px;line-height:1.5;margin-bottom:20px;}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);}
+  .soon{display:flex;gap:12px;align-items:flex-start;background:var(--opsSoft);border:1px solid var(--ops);color:var(--ink);border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.5;margin-bottom:22px;}
+  .soon b{color:var(--ops);}
+  .vt-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px;}
+  .vt-head h2{font-family:'Space Grotesk',sans-serif;font-size:20px;margin:0;}
+  .vt-head .cnt{font-size:12.5px;color:var(--muted);margin-top:3px;}
+  .adm-link{font-size:12.5px;font-weight:700;color:var(--ops);text-decoration:none;border:1px solid var(--ops);border-radius:9px;padding:8px 14px;display:none;}
+  .adm-link:hover{background:var(--opsSoft);}
+  .tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px;}
+  .search{flex:1;min-width:220px;max-width:360px;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font-family:'Inter',sans-serif;font-size:13.5px;}
+  .search:focus{outline:2px solid var(--ops);outline-offset:1px;}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;}
+  .chip{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:99px;padding:7px 14px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;}
+  .chip:hover{border-color:var(--ops);color:var(--ink);}
+  .chip.on{background:var(--ops);border-color:var(--ops);color:#fff;}
+  
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;}
+  .vcard{display:flex;flex-direction:column;padding:18px;gap:10px;transition:.15s;}
+  .vcard:hover{transform:translateY(-2px);border-color:var(--ops);}
+  .vtop{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#fff;border-radius:99px;padding:4px 11px;background:var(--c,#6B7280);}
+  .badge svg{width:11px;height:11px;fill:currentColor;}
+  .tema{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
+  .vtitle{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;line-height:1.3;}
+  .vdesc{font-size:13px;color:var(--muted);line-height:1.5;flex:1;}
+  .go{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;font-weight:700;font-size:13px;color:var(--ops);border:1px solid var(--ops);border-radius:10px;padding:10px 14px;margin-top:4px;}
+  .go:hover{background:var(--ops);color:#fff;}
+  
+  .state{padding:46px 24px;text-align:center;color:var(--muted);font-size:13.5px;}
+  .state.err{color:var(--red);}
+  .note{font-size:11.5px;color:var(--muted);margin-top:22px;line-height:1.5;}
+  @media(max-width:700px){.wrap{padding:18px 14px 50px;}}
+  .hint{display:flex;gap:10px;background:var(--opsSoft);border-radius:10px;padding:12px 14px;font-size:12.5px;line-height:1.55;margin-bottom:16px;}
+  .form{padding:20px 22px;margin-bottom:22px;}
+  .form h2,.listh{font-family:'Space Grotesk',sans-serif;font-size:15px;margin:0 0 14px;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .field{margin-bottom:12px;}
+  .field label{display:block;font-size:11.5px;color:var(--muted);margin-bottom:5px;}
+  .field input,.field textarea,.field select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;font-size:13.5px;}
+  .field textarea{min-height:64px;resize:vertical;}
+  .btn{background:var(--ops);color:#fff;border:none;border-radius:9px;padding:10px 18px;font-weight:700;font-size:13px;cursor:pointer;font-family:'Inter',sans-serif;}
+  html[data-theme="dark"] .btn{color:#2A0B1C;}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);}
+  .btn.ghost:hover{border-color:var(--ops);}
+  .btn.danger{background:transparent;color:var(--red);border:1px solid var(--red);}
+  .btn.sm{padding:7px 12px;font-size:12px;}
+  .msg{font-size:12.5px;margin-left:10px;}
+  .msg.ok{color:var(--green);} .msg.err{color:var(--red);}
+  .item{padding:16px 18px;margin-bottom:12px;}
+  .item.off{opacity:.6;}
+  .item .top{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;}
+  .badge{display:inline-flex;font-size:11px;font-weight:700;color:#fff;border-radius:99px;padding:4px 11px;background:var(--c,#6B7280);}
+  .item .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;}
+  .state{padding:46px 24px;text-align:center;color:var(--muted);font-size:13.5px;}
+  .state.err{color:var(--red);}
+  @media(max-width:700px){.row2{grid-template-columns:1fr;}}
+
+  .wrap{max-width:1040px;}
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px;}
+  .kpi{padding:16px 18px;}.kpi .l{font-size:12px;color:var(--muted);}.kpi .v{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;margin-top:2px;}
+  .pill{display:inline-block;font-size:11.5px;font-weight:700;border-radius:99px;padding:4px 11px;}
+  .pill.ok{color:#06694B;background:#DDF3EA;}.pill.warn{color:#7A4E00;background:#FFEFC9;}.pill.bad{color:#9B2C2C;background:#FBE3E3;}.pill.off{color:var(--muted);background:var(--line);}
+  html[data-theme="dark"] .pill.ok{color:#22E88A;background:rgba(34,232,138,.14);}html[data-theme="dark"] .pill.warn{color:#FFB84D;background:rgba(255,184,77,.14);}html[data-theme="dark"] .pill.bad{color:#FF6B6B;background:rgba(255,107,107,.14);}
+  .code{font-family:'JetBrains Mono',monospace;font-weight:600;letter-spacing:.08em;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:3px 8px;font-size:12.5px;}
+  .checks{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:12px;}.checks label{font-size:13px;display:flex;gap:6px;align-items:center;cursor:pointer;}
+  .field .checks label{display:flex;margin:0;font-size:13px;color:var(--ink);}
+  .checks input[type=checkbox]{width:auto;padding:0;accent-color:var(--ops);}
+  .tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px;}.tbl th{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);text-transform:uppercase;}
+  .tbl td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top;}.scroll{overflow-x:auto;}
+  .copy-ok{color:var(--green);}
+  @media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr));}}
+</style>
+</head>
+<body data-pem-no-shell-header>
+<script src="assets/supabase-js.umd.js?v=2120"></script>
+<script src="assets/supabase-config.js"></script>
+<script src="assets/pem-gate.js?v=154"></script>
+
+<div class="exec-nav">
+  <button class="burger" id="pemBurger" aria-label="Abrir menú">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+  </button>
+  <div class="wordmark">PEM <span>Excellence Academy</span></div>
+  <button class="theme-toggle" id="themeToggle" aria-label="Cambiar a modo oscuro" title="Cambiar a modo oscuro">🌙</button>
+</div>
+
+<div class="wrap">
+  <div class="kicker">Academia externa</div>
+  <h1>Clientes y proveedores</h1>
+  <div class="subtitle">Da de alta empresas, elige qué cursos les tocan y comparte su enlace de invitación. Ellos entran a un portal aparte, sin cuenta de Microsoft.</div>
+  <div style="margin:-8px 0 20px;"><a class="btn" style="text-decoration:none;display:inline-block" href="aliados/index.html" target="_blank" rel="noopener">Abrir el portal de aliados ↗</a></div>
+
+  <div id="loadingState" class="card state">Cargando…</div>
+  <div id="errorState" class="card state err" style="display:none;"></div>
+
+  <div id="content" style="display:none;">
+    <div class="kpis" id="kpis"></div>
+
+    <div class="card form">
+      <h2>Invitar empresa</h2>
+      <div class="row2">
+        <div class="field"><label for="nNombre">Nombre de la empresa *</label><input id="nNombre" placeholder="Ej. Pinturas del Norte S.A. de C.V."></div>
+        <div class="field"><label for="nTipo">Tipo</label><select id="nTipo"><option value="proveedor">Proveedor</option><option value="contratista">Contratista</option><option value="cliente">Cliente</option></select></div>
+      </div>
+      <div class="field"><label>Cursos que debe completar *</label><div class="checks" id="nCursos"></div></div>
+      <button class="btn" id="addBtn">Crear empresa y código</button><span class="msg" id="addMsg"></span>
+    </div>
+
+    <div class="vt-head"><div><h2 id="listTitle">Empresas</h2></div><button class="btn sm ghost" id="csvBtn">Descargar avance (CSV)</button></div>
+    <div id="list"></div>
+    <div class="note">El código de cada empresa es lo único que necesita una persona para entrar. Si se filtra, usa «Nuevo código» y el anterior deja de funcionar.</div>
+  </div>
+</div>
+
+<script>
+let CURSOS=[], EMP=[], PER=[], AV=[], OPEN={};
+const E = s => String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const TIPOS={proveedor:'Proveedor',contratista:'Contratista',cliente:'Cliente'};
+const fmt = d => d ? new Date(d).toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'}) : '';
+function flash(el, text, ok){ el.textContent = text; el.className = 'msg ' + (ok ? 'ok' : 'err'); setTimeout(()=>{ el.textContent=''; }, 4000); }
+function genCode(){ const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s=''; const r=crypto.getRandomValues(new Uint8Array(8)); r.forEach(b=>s+=a[b%a.length]); return s; }
+function linkFor(code){ return new URL('aliados/index.html?c='+code, location.href).href; }
+function avOf(pid, slug){ return AV.find(a=>a.persona_id===pid && a.curso_slug===slug); }
+function estadoCurso(pid, slug){ const a=avOf(pid,slug); if(!a||!a.aprobado) return a? 'pend':'nada'; return new Date(a.vence)>new Date()?'ok':'venc'; }
+function habilitado(p, emp){ const req=(emp.cursos||[]).filter(s=>CURSOS.some(c=>c.slug===s && c.activo)); return req.length>0 && req.every(s=>estadoCurso(p.id,s)==='ok'); }
+
+function checksHtml(sel, name){ return CURSOS.filter(c=>c.activo).map(c=>'<label><input type="checkbox" name="'+name+'" value="'+E(c.slug)+'"'+(sel.includes(c.slug)?' checked':'')+'> '+E(c.titulo)+'</label>').join(''); }
+
+function render(){
+  const soon=new Date(Date.now()+60*86400000);
+  const hab=PER.filter(p=>{const e=EMP.find(x=>x.id===p.empresa_id); return e&&habilitado(p,e);}).length;
+  const porVencer=AV.filter(a=>a.aprobado&&new Date(a.vence)>new Date()&&new Date(a.vence)<soon).length;
+  document.getElementById('kpis').innerHTML=[['Empresas invitadas',EMP.length],['Personas registradas',PER.length],['Habilitadas',hab],['Constancias por vencer (60 días)',porVencer]]
+    .map(k=>'<div class="card kpi"><div class="l">'+k[0]+'</div><div class="v">'+k[1]+'</div></div>').join('');
+  document.getElementById('listTitle').textContent='Empresas ('+EMP.length+')';
+  document.getElementById('list').innerHTML = EMP.length ? EMP.map(e=>{
+    const ps=PER.filter(p=>p.empresa_id===e.id); const h=ps.filter(p=>habilitado(p,e)).length;
+    const st = !e.activa ? '<span class="pill off">Desactivada</span>' : !ps.length ? '<span class="pill warn">Sin personas</span>' : h===ps.length ? '<span class="pill ok">Al corriente</span>' : '<span class="pill warn">Pendiente</span>';
+    const req=(e.cursos||[]).map(s=>CURSOS.find(c=>c.slug===s)).filter(Boolean);
+    const detail = OPEN[e.id]==='edit'
+      ? '<div class="checks" style="margin-top:12px" data-edit="'+e.id+'">'+checksHtml(e.cursos||[],'ec'+e.id)+'</div><button class="btn sm" data-a="saveCursos">Guardar cursos</button>'
+      : OPEN[e.id]==='people' ? (ps.length ? '<div class="scroll"><table class="tbl"><thead><tr><th>Persona</th><th>Puesto</th>'+req.map(c=>'<th>'+E(c.titulo)+'</th>').join('')+'</tr></thead><tbody>'+ps.map(p=>'<tr><td><b>'+E(p.nombre)+'</b><br><span style="color:var(--muted)">'+E(p.correo)+'</span></td><td>'+E(p.puesto||'—')+'</td>'+req.map(c=>{const s=estadoCurso(p.id,c.slug),a=avOf(p.id,c.slug);return '<td>'+(s==='ok'?'<span class="pill ok">'+a.calificacion+'% · vence '+fmt(a.vence)+'</span>':s==='venc'?'<span class="pill bad">Vencido</span>':s==='pend'?'<span class="pill warn">Reprobado '+a.calificacion+'%</span>':'<span class="pill off">Sin iniciar</span>')+'</td>';}).join('')+'</tr>').join('')+'</tbody></table></div>' : '<div class="state" style="padding:18px">Nadie se ha registrado todavía con este código.</div>') : '';
+    return '<div class="card item'+(e.activa?'':' off')+'" data-id="'+e.id+'"><div class="top"><b style="font-size:15px">'+E(e.nombre)+'</b><span class="pill off">'+E(TIPOS[e.tipo]||e.tipo)+'</span>'+st+'<span style="margin-left:auto;font-size:12.5px;color:var(--muted)">'+h+' de '+ps.length+' habilitados</span></div>'+
+      '<div style="font-size:12.5px;color:var(--muted)">Código <span class="code">'+E(e.codigo)+'</span> · Cursos: '+(req.length?req.map(c=>E(c.titulo)).join(', '):'<i>ninguno</i>')+'</div>'+
+      '<div class="acts"><button class="btn sm" data-a="copy">Copiar enlace de invitación</button><button class="btn sm ghost" data-a="people">'+(OPEN[e.id]==='people'?'Ocultar personas':'Ver personas')+'</button><button class="btn sm ghost" data-a="edit">Editar cursos</button><button class="btn sm ghost" data-a="code">Nuevo código</button><button class="btn sm ghost" data-a="toggle">'+(e.activa?'Desactivar':'Activar')+'</button><button class="btn sm danger" data-a="del">Eliminar</button><span class="msg"></span></div>'+detail+'</div>';
+  }).join('') : '<div class="card state">Todavía no hay empresas. Crea la primera arriba.</div>';
+}
+
+async function reload(){
+  const sb=window.PEM_SB;
+  const [c,e,p,a]=await Promise.all([sb.from('ext_cursos').select('slug,titulo,area,activo,orden').order('orden'),sb.from('ext_empresas').select('*').order('created_at',{ascending:false}),sb.from('ext_personas').select('id,empresa_id,nombre,correo,puesto,created_at').order('nombre'),sb.from('ext_avance').select('persona_id,curso_slug,calificacion,aprobado,folio,vence,intentos')]);
+  const err=c.error||e.error||p.error||a.error; if(err) throw err;
+  CURSOS=c.data||[]; EMP=e.data||[]; PER=p.data||[]; AV=a.data||[]; render();
+}
+
+document.getElementById('addBtn').addEventListener('click', async ()=>{
+  const msg=document.getElementById('addMsg'); const nombre=document.getElementById('nNombre').value.trim();
+  const cursos=[...document.querySelectorAll('#nCursos input:checked')].map(i=>i.value);
+  if(!nombre){flash(msg,'Escribe el nombre de la empresa.',false);return;} if(!cursos.length){flash(msg,'Elige al menos un curso.',false);return;}
+  let error=null, row=null;
+  for(let i=0;i<5;i++){ const r=await window.PEM_SB.from('ext_empresas').insert({nombre,tipo:document.getElementById('nTipo').value,codigo:genCode(),cursos}).select().single(); error=r.error; row=r.data; if(!error||error.code!=='23505') break; }
+  if(error){flash(msg,'No se pudo crear: '+error.message,false);return;}
+  document.getElementById('nNombre').value='';
+  try{ await navigator.clipboard.writeText(linkFor(row.codigo)); flash(msg,'✓ Empresa creada. Enlace copiado: '+linkFor(row.codigo),true);}catch(_){ flash(msg,'✓ Empresa creada. Código: '+row.codigo,true); }
+  await reload();
+});
+
+document.getElementById('list').addEventListener('click', async ev=>{
+  const btn=ev.target.closest('button[data-a]'); if(!btn) return;
+  const card=btn.closest('.item'); const id=card.dataset.id; const e=EMP.find(x=>x.id===id); const msg=card.querySelector('.msg'); const a=btn.dataset.a; let error=null;
+  if(a==='copy'){ try{ await navigator.clipboard.writeText(linkFor(e.codigo)); flash(msg,'✓ Enlace copiado',true);}catch(_){ prompt('Copia este enlace:',linkFor(e.codigo)); } return; }
+  if(a==='people'){ OPEN[id]=OPEN[id]==='people'?null:'people'; render(); return; }
+  if(a==='edit'){ OPEN[id]=OPEN[id]==='edit'?null:'edit'; render(); return; }
+  if(a==='saveCursos'){ const cursos=[...card.querySelectorAll('[data-edit] input:checked')].map(i=>i.value); if(!cursos.length){flash(msg,'Elige al menos un curso.',false);return;} ({error}=await window.PEM_SB.from('ext_empresas').update({cursos}).eq('id',id)); OPEN[id]=null; }
+  else if(a==='code'){ if(!confirm('¿Generar un código nuevo para '+e.nombre+'?\n\nEl código y el enlace anteriores dejarán de funcionar para nuevos ingresos.')) return; ({error}=await window.PEM_SB.from('ext_empresas').update({codigo:genCode()}).eq('id',id)); }
+  else if(a==='toggle'){ ({error}=await window.PEM_SB.from('ext_empresas').update({activa:!e.activa}).eq('id',id)); }
+  else if(a==='del'){ if(!confirm('¿Eliminar '+e.nombre+'?\n\nSe borran también sus personas y constancias. Esta acción no se puede deshacer.')) return; ({error}=await window.PEM_SB.from('ext_empresas').delete().eq('id',id)); }
+  if(error){flash(msg,'No se pudo: '+error.message,false);return;} await reload();
+});
+
+document.getElementById('csvBtn').addEventListener('click',()=>{
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"'; const rows=[['Empresa','Tipo','Persona','Correo','Puesto','Curso','Estado','Calificación','Vence','Folio']];
+  PER.forEach(p=>{const e=EMP.find(x=>x.id===p.empresa_id); if(!e) return; (e.cursos||[]).forEach(s=>{const c=CURSOS.find(x=>x.slug===s); if(!c) return; const a=avOf(p.id,s); const st=estadoCurso(p.id,s); rows.push([e.nombre,TIPOS[e.tipo],p.nombre,p.correo,p.puesto||'',c.titulo,{ok:'Vigente',venc:'Vencido',pend:'Reprobado',nada:'Sin iniciar'}[st],a?a.calificacion:'',a&&a.vence?fmt(a.vence):'',a&&a.aprobado?a.folio:'']);});});
+  const blob=new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv;charset=utf-8'}); const u=document.createElement('a'); u.href=URL.createObjectURL(blob); u.download='avance-academia-externa.csv'; u.click();
+});
+
+async function load(){
+  try{
+    const { data: { session } } = await window.PEM_SB.auth.getSession();
+    if(!session) return;
+    const p = await window.PEM_SB.from('profiles').select('is_admin').eq('id', session.user.id).maybeSingle();
+    if(!p.data || !p.data.is_admin) throw new Error('ACCESO_RESTRINGIDO');
+    await reload();
+    document.getElementById('nCursos').innerHTML=checksHtml([], 'nc');
+    document.getElementById('loadingState').style.display='none';
+    document.getElementById('content').style.display='';
+  }catch(e){
+    document.getElementById('loadingState').style.display='none';
+    const el=document.getElementById('errorState');
+    el.textContent = e.message==='ACCESO_RESTRINGIDO' ? '🔒 Este panel es solo para administradores.' : (/ext_|relation|does not exist/i.test(e.message||'') ? 'Falta crear las tablas del portal: ejecuta SQL-v165-academia-externa.sql en Supabase.' : 'No se pudo cargar: ' + (e.message || e));
+    el.style.display='';
+  }
+}
+load();
+</script>
+<script>
+(function(){
+  var btn = document.getElementById('themeToggle');
+  if(!btn) return;
+  function isDark(){ return document.documentElement.getAttribute('data-theme') === 'dark'; }
+  function updateBtn(){
+    if(isDark()){
+      btn.textContent = '☀️';
+      btn.setAttribute('aria-label','Cambiar a modo claro');
+      btn.setAttribute('title','Cambiar a modo claro');
+    } else {
+      btn.textContent = '🌙';
+      btn.setAttribute('aria-label','Cambiar a modo oscuro');
+      btn.setAttribute('title','Cambiar a modo oscuro');
+    }
+  }
+  updateBtn();
+  btn.addEventListener('click', function(){
+    if(isDark()){
+      document.documentElement.removeAttribute('data-theme');
+      localStorage.setItem('pemTheme','light');
+    } else {
+      document.documentElement.setAttribute('data-theme','dark');
+      localStorage.setItem('pemTheme','dark');
+    }
+    updateBtn();
+  });
+})();
+</script>
+<script src="assets/shell.js?v=6" defer></script>
+</body>
+</html>
